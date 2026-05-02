@@ -1,0 +1,21 @@
+Industrial companies work across areas such as automation, smart infrastructure, mobility, energy, manufacturing, and digital operations. A common theme across these areas is the need to connect engineering data with intelligent software systems.
+
+Artificial intelligence in industrial settings is usually focused on reliability, traceability, and measurable business value. Instead of only building a model, engineers often need to design a full pipeline that collects data, cleans it, retrieves useful context, explains results, and supports human decision making.
+
+AI agents are software systems that can plan steps, call tools, use memory, retrieve information, and communicate results in natural language. In a practical enterprise setting, agents should be grounded in trusted data sources so they do not rely only on model memory.
+
+Retrieval Augmented Generation, often called RAG, is a pattern where a system retrieves relevant documents before generating an answer. This reduces hallucination because the chatbot has access to evidence from a knowledge base.
+
+Semantic search uses embeddings to represent text as vectors. Texts with similar meanings usually have vectors that are close together. A vector store makes it possible to search these embeddings quickly, even when the exact words in the question do not appear in the document.
+
+Keyword search is still valuable because exact technical terms, product names, abbreviations, and error codes can be very important. BM25 is a classic ranking algorithm that scores documents based on keyword overlap and term importance.
+
+Hybrid retrieval combines semantic vector search with keyword search. This is useful because semantic search understands meaning, while BM25 protects exact matches. A strong RAG system often uses both.
+
+A cross encoder reranker takes a query and a candidate passage together, then predicts how relevant the passage is to the query. This is slower than embedding search but more accurate, so it is usually used only after a first retrieval stage has already selected a small set of candidates.
+
+In this project, the chatbot first chunks the text data, creates embeddings, stores them in a FAISS vector index, builds a BM25 index, combines both retrieval methods, reranks the strongest candidates with a cross encoder, and then produces an answer from the top evidence.
+
+The main engineering idea is to separate the retrieval pipeline into clear stages: ingestion, chunking, embedding, vector search, keyword search, hybrid fusion, reranking, and response generation. This makes the system easier to debug and improve.
+
+For an AI or machine learning internship, this project shows practical interest in agentic AI because it focuses on grounding a conversational assistant in external knowledge. It also demonstrates understanding of retrieval systems, embeddings, ranking, and chatbot user experience.
